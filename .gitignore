@@ -1,0 +1,14 @@
+.venv/
+.local_token
+.local_secret
+data/
+artifacts/
+logs/
+evidence/
+deliverables/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+report_render*/
+submission_staging/
