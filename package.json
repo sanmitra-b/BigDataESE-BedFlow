@@ -1,0 +1,8 @@
+{
+  "name": "bedflow-group8-browser-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional genuine browser acceptance tests and demonstration recording",
+  "devDependencies": {"playwright": "1.62.1"},
+  "scripts": {"test:browser": "node tests/browser_uat.cjs", "record:demo": "node tests/record_demo.cjs"}
+}
