@@ -6,6 +6,61 @@ Team: SPOORTHI K S NADIG; BRUNDA N; SWATHI M; KATHIRAVAN A; SANMITRA BHATTACHARY
 
 Published source repository: https://github.com/sanmitra-b/BigDataESE-BedFlow (branch `main`). Generated reports, evidence archives and video remain separate submission artifacts; they are not committed to this source repository.
 
+## Dashboard screenshots
+
+Genuine browser captures of the running local application, using the public synthetic cohort. These show historical observations, calculated proxies, educational predictions and explicit scenarios—not live hospital data or clinical recommendations.
+
+### Operations overview
+
+Eight KPI cards and linked demand/bed-use trends, with date, service-proxy and assumed-capacity filters.
+
+![BedFlow operations overview showing 262 admissions, 262 discharges, 24.4-hour median LOS and a 4.1% occupancy proxy at ten assumed beds](docs/images/operations-overview.png)
+
+<details>
+<summary>Stay patterns — LOS distribution and weekday demand</summary>
+
+Completed-stay LOS and admissions per calendar weekday, with service-proxy comparisons.
+
+![Stay patterns dashboard showing the completed-stay LOS distribution, normalized weekday demand and service-proxy summary](docs/images/stay-patterns.png)
+
+</details>
+
+<details>
+<summary>Planning worklist — historical replay and review reasons</summary>
+
+Masked active cases at a selected replay date. Eventual discharge and final LOS are withheld; review flags never authorize clinical action.
+
+![Historical planning worklist showing four masked synthetic cases, elapsed stay, admission-time estimates and human-review reasons](docs/images/planning-worklist.png)
+
+</details>
+
+<details>
+<summary>Capacity lab — explicit discharge-delay scenario</summary>
+
+A hypothetical 24-hour added discharge delay increases selected-cohort bed-hours from 8,436.9 to 13,669.4 after patient intervals are re-merged. This is not a forecast or causal savings estimate.
+
+![Capacity scenario comparing baseline bed-hours of 8436.9 with 13669.4 under an assumed 24-hour discharge delay](docs/images/capacity-scenario.png)
+
+</details>
+
+<details>
+<summary>Model evaluation — baseline, held-out metrics and calibration</summary>
+
+The chronological test comparison reports improved macro-F1 but lower accuracy than the prior baseline, alongside calibration and model-association charts.
+
+![Model evaluation showing chronological train-validation-test counts, prior baseline versus random forest metrics, and calibration and feature-association charts](docs/images/model-evaluation.png)
+
+</details>
+
+<details>
+<summary>Data and governance — provenance, quality and responsible use</summary>
+
+The source-to-serving cohort is visible: 1,696 merged stays are preserved, while three extreme intervals are flagged and held out under the disclosed analytical review rule, leaving 1,693 serving stays.
+
+![Data governance page showing source and curated row counts, three flagged intervals, snapshot provenance and non-clinical privacy safeguards](docs/images/data-governance.png)
+
+</details>
+
 ## What is included
 
 - `plan.md`, `checklist.md`: initial plan and evidence-backed progress.
@@ -13,7 +68,7 @@ Published source repository: https://github.com/sanmitra-b/BigDataESE-BedFlow (b
 - `app.py`, `templates/`, `static/`: token-gated Flask dashboard with offline charts.
 - `tests/`: unit, data-quality, integration, failure and browser acceptance tests.
 - `scripts/`: pipeline/app launchers, measured analysis audit and repeatability check.
-- `docs/`: proposal, dataset card, KPI dictionary, acceptance matrix, architecture/runbook, analysis, demo/viva and AI/contribution disclosure.
+- `docs/`: proposal, dataset card, KPI dictionary, acceptance matrix, architecture/runbook, analysis, demo/viva, AI/contribution disclosure and selected genuine UI screenshots in `docs/images/`.
 - Separate submission files contain the report, actual results/evidence, local Git bundle and genuine demonstration video. Raw ZIP, virtual environment and private token are not in Git/source archive.
 
 ## Run now on this machine
