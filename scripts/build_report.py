@@ -1,7 +1,7 @@
 """Build the submission report from the retained Ex7 reference and actual evidence."""
 from pathlib import Path
 from copy import deepcopy
-import ast,json,hashlib,zipfile,re,math
+import json,hashlib,zipfile,re,math,os
 from docx import Document
 from docx.shared import Inches,Pt,RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -10,11 +10,15 @@ from docx.oxml.ns import qn
 from PIL import Image,ImageDraw,ImageFont
 
 ROOT=Path(__file__).resolve().parents[1]
-E=Path('/tmp/group8-final-evidence')
-REF=Path('/home/sanmitra/Downloads/Ex 7_ Fault_Tolerance_and_Failure_Management.docx')
+E=Path(os.environ.get('BEDFLOW_REPORT_EVIDENCE','/tmp/group8-final-evidence'))
+REF=Path(os.environ.get('BEDFLOW_REPORT_TEMPLATE','/home/sanmitra/Downloads/Ex 7_ Fault_Tolerance_and_Failure_Management.docx'))
 DEST=ROOT/'deliverables';DEST.mkdir(exist_ok=True)
 OUT=DEST/'Group8_BedFlow_Comprehensive_Report.docx'
-manifest=json.loads((E/'manifest.json').read_text());audit=json.loads((E/'analysis_audit.json').read_text());repeat=json.loads((E/'repeatability.json').read_text())
+manifest=json.loads((E/'manifest.json').read_text())
+audit_file=E/'analysis_audit.json';repeat_file=E/'repeatability.json'
+if not audit_file.exists():audit_file=E/'evidence/analysis_audit.json'
+if not repeat_file.exists():repeat_file=E/'evidence/repeatability.json'
+audit=json.loads(audit_file.read_text());repeat=json.loads(repeat_file.read_text())
 assert repeat['status']=='PASS'
 m=manifest['model_metrics'];q=manifest['quality'];k=audit['kpis'];timing=audit['api_timing']
 TEAM=['SPOORTHI K S NADIG','BRUNDA N','SWATHI M','KATHIRAVAN A','SANMITRA BHATTACHARYA']
@@ -24,10 +28,43 @@ title,identity,platform=[deepcopy(p._p) for p in doc.paragraphs[:3]]
 table_pattern=deepcopy(doc.tables[0]._tbl);sect=deepcopy(doc.sections[0]._sectPr);body=doc._element.body
 for child in list(body):body.remove(child)
 body.append(sect)
-helpers={'insert','replace','p','h','page','code','qa','pic','table'}
-tree=ast.parse((ROOT.parent/'spark-ex9/build_report.py').read_text())
-for node in tree.body:
-    if isinstance(node,ast.FunctionDef) and node.name in helpers:exec(compile(ast.unparse(node),'report_helpers','exec'),globals())
+def insert(node):body.insert(len(body)-1,node)
+def replace(node,text):
+    ts=node.findall('.//'+qn('w:t'));ts[0].text=text
+    for item in ts[1:]:item.text=''
+def p(text):return doc.add_paragraph(text)
+def h(text):doc.add_heading(text,2)
+def page(text):
+    paragraph=doc.add_heading(text,1);paragraph.paragraph_format.page_break_before=True
+def code(text):
+    paragraph=p(text.strip());paragraph.paragraph_format.line_spacing=Pt(11)
+    for run in paragraph.runs:run.font.name='Liberation Mono';run.font.size=Pt(9)
+def qa(question,answer):
+    paragraph=p('');paragraph.add_run(question+' ').bold=True;paragraph.add_run(answer)
+def pic(path,caption,width=7):
+    global figure
+    figure+=1;paragraph=p('');paragraph.alignment=WD_ALIGN_PARAGRAPH.CENTER;paragraph.paragraph_format.keep_with_next=True
+    shape=paragraph.add_run().add_picture(str(path),width=Inches(width));shape._inline.docPr.set('descr',caption)
+    paragraph=p(f'Figure {figure}. {caption}')
+    for run in paragraph.runs:run.bold=True;run.font.size=Pt(9)
+def table(headers,rows,widths):
+    t=doc.add_table(rows=1,cols=len(headers));t.autofit=False
+    for column,width in zip(t.columns,widths):column.width=Inches(width)
+    for cell,value in zip(t.rows[0].cells,headers):cell.text=str(value)
+    for values in rows:
+        for cell,value in zip(t.add_row().cells,values):cell.text=str(value)
+    for i,row in enumerate(t.rows):
+        row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+        if i==0:row._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
+        for j,cell in enumerate(row.cells):
+            cell.width=Inches(widths[j]);pr=cell._tc.get_or_add_tcPr()
+            source=table_pattern.findall('.//'+qn('w:tr'))[0 if i==0 else 1].findall(qn('w:tc'))[min(j,2)].find(qn('w:tcPr'))
+            for item in list(source):
+                if item.tag!=qn('w:tcW'):pr.append(deepcopy(item))
+            for paragraph in cell.paragraphs:
+                paragraph.paragraph_format.space_after=Pt(0)
+                for run in paragraph.runs:run.font.size=Pt(9.5);run.bold=i==0
+    p('')
 figure=0
 def para(text):return p(text)
 def link(label,url):
@@ -240,7 +277,7 @@ for element in scenario_nodes:body.insert(list(body).index(conclusion),element)
 
 # Normalize prose spacing without touching code, URLs, package parts or figures.
 fixes={'Allservice':'All service','rawarchive':'raw archive','fullarchive':'full archive','run ID':'run ID','runslocal[4]under':'runs local[4] under','public1KCSV':'public 1K CSV','Apache2.0':'Apache 2.0','etal.':'et al.','patient-cluster bootstrap':'patient-cluster bootstrap','Openhttp://127.0.0.1:5088locally.':'Open http://127.0.0.1:5088 locally.','Read.local_tokenonly':'Read .local_token only','Ctrl+Cstops':'Ctrl+C stops','READMEcontains':'README contains','outof':'out of','below20':'below 20','4on':'4 on','0and':'0 and'}
-protected={'macro-F1':'MACROFONE','p95':'PNINETYFIVE','p90':'PNINETY','0600':'ZEROSIXZEROZERO','200-tree':'TWOHUNDREDTREE'}
+protected={'macro-F1':'MACROFONE','p95':'PNINETYFIVE','p90':'PNINETY','p50':'PFIFTY','0600':'ZEROSIXZEROZERO','200-tree':'TWOHUNDREDTREE'}
 caption_index=0
 for paragraph in doc.paragraphs:
     if paragraph.text.startswith('Figure '):
@@ -262,6 +299,13 @@ for paragraph in body.findall('.//'+qn('w:p')):
         value=re.sub(r'(?<=\))(?=[A-Za-z])',' ',value)
         for old,new in protected.items():value=value.replace(new,old)
         value=value.replace('macro-F1'+ '0.','macro-F1 0.').replace('macro-F195%','macro-F1 95%')
+        for old,new in {'hcomparison':'h comparison','htarget':'h target','hscenario':'h scenario','thpercentile':'th percentile','hvsmedian':'h versus median','hasmean':'has mean','selected200-tree':'selected 200-tree','areTN':'are TN','are0600':'are 0600','mslocal':'ms local','browserchecks':'browser checks','Data&governance':'Data & governance','Wand₹':'W and ₹','about₹':'about ₹','DOI10':'DOI 10','ocx 079':'ocx079','et al.(':'et al. (','forest(maxdepth':'forest (maximum depth','minleaf':'minimum leaf','Linear 90 th':'Linear 90th'}.items():value=value.replace(old,new)
+        value=re.sub(r'(\d{8}) T(\d{6})',r'\1T\2',value)
+        value=re.sub(r'(?<=[^\d]),(?=\d)',', ',value)
+        value=re.sub(r';(?=\S)','; ',value)
+        value=re.sub(r'(?<=[A-Za-z]):(?!//|\s)',': ',value)
+        value=re.sub(r'(?<=[A-Za-z%])\(', ' (',value)
+        value=re.sub(r'(?<=[A-Za-z])(?=≤|≥|>)|(?<=≤|≥|>)(?=\d)',' ',value)
         text_node.text=value
         text_node.set(qn('xml:space'),'preserve')
 

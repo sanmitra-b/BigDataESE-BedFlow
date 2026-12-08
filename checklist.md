@@ -58,17 +58,17 @@ Planning files were created before implementation. The pipeline, model and local
 - [x] Error/empty-input/missing-asset tests pass.
 - [x] Runbook, architecture, privacy, retention and failure modes documented.
 - [x] Compute/cost estimate and roadmap documented.
-- [ ] Local Git repository and meaningful milestone commits prepared.
+- [x] Local Git repository and meaningful milestone commits prepared (truthfully dated assistance milestones).
 
 ## Stage 6 Submission
 
-- [x] Produce the 15–20 page report in the earlier format (20-page rendered draft; final QA ongoing).
+- [x] Produce the 15–20 page report in the earlier format (20 pages).
 - [x] Include all members and verify identity details without inventing register numbers.
 - [x] Include source, requirements, README and dataset card.
 - [x] Include real outputs, tests, logs and application evidence.
 - [x] Prepare a 5–8 minute demo and viva guide.
 - [x] Record a genuine demonstration video (automated captioned browser walkthrough, not student narration).
-- [ ] Render and inspect every report page.
+- [x] Render and inspect every report page (20 pages; retained template parts verified).
 - [ ] Verify archive contents and final rubric coverage.
 - [ ] Remote Git repository published — external destination/authority not yet supplied.
 - [ ] Team performs the live demonstration and individual viva — human action.
@@ -82,3 +82,4 @@ Planning files were created before implementation. The pipeline, model and local
 - 8 December 2026: Quality review found three source-derived intervals over 90 days, including a decades-long interval. Before final publication, adopted an explicitly disclosed analytical review rule: preserve all merged stays in transformed data, exclude the three flagged intervals from curated operational/model inputs. This is not a clinical validity threshold. Final tests and report must use the rebuilt curated cohort.
 - 8 December 2026: Final reviewed cohort verified: 1,696 preserved / 1,693 serving. Final chronological model macro-F1 0.68056, baseline 0.41518; model accuracy 0.69084 is lower than baseline 0.70992. Patient-disjoint sensitivity executed. No clinical validity is claimed.
 - 8 December 2026: Initial repeatability audit detected last-bit differences from parallel forest probability accumulation; changed forest to n_jobs=1. Final runs 20261208T101917 and 20261208T101936 have byte-identical stays, daily, predictions and metric artifacts. All 47 tests pass; ten actual browser acceptance checks pass. Genuine browser walkthrough recorded at approximately six minutes twenty seconds; MP4 conversion/verification ongoing.
+- 8 December 2026: Verified MP4 duration is 400.52 seconds (6 minutes 40.52 seconds including login/transition frames), within the 5–8 minute requirement. Inspected the genuine recording and all 20 final report pages; fixed spacing and kept template styles/opaque package parts unchanged. Final source checksum verification and 47-test rerun pass. Public-synthetic evidence export scanned 58 files with no private token present. Local Git milestones are prepared; final archive validation follows.

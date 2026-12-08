@@ -90,3 +90,7 @@ Read `docs/submission.md`. Instructor proposal approval, a remote Git destinatio
 ## Source and attribution
 
 Public sample: https://synthetichealth.github.io/downloads.html. Dictionary: https://github.com/synthetichealth/synthea/wiki/CSV-File-Data-Dictionary. The sample page permits unrestricted secondary use and asks for citation; Synthea software is separately Apache-2.0. Cite Walonoski et al. (2018), *Synthea: An approach, method, and software mechanism for generating synthetic patients and the synthetic electronic health care record*, DOI 10.1093/jamia/ocx079. Third-party packages retain their own licences. The vendored Plotly JavaScript retains its licence header.
+
+## Optional report authoring
+
+Application execution does not require report-authoring packages. `scripts/build_report.py` additionally needs python-docx and Pillow and the user’s retained Ex7 DOCX template (SHA-256 recorded in artifact.md). Set `BEDFLOW_REPORT_TEMPLATE` to that file and `BEDFLOW_REPORT_EVIDENCE` to an evidence folder containing manifest.json, analysis_audit.json, repeatability.json and evidence/ui screenshots. It rebuilds the report; render/inspect all pages before replacing the delivered DOCX. The reference template is not redistributed in the source archive. The delivered video’s verified duration is 6 minutes 40.52 seconds, within the required 5–8 minutes.

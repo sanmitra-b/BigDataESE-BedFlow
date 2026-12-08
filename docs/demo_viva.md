@@ -1,46 +1,46 @@
-# Six-minute demonstration and viva guide
+# Demonstration and individual viva guide
 
-The included MP4 is a genuine automated walkthrough of the running local app with explanatory captions and no narration. It does not purport to show the students speaking. Use this script for your own recorded or live team presentation; the faculty may require your voices, which the team must supply. Do not display the private login token.
+The included MP4 is a genuine automated walkthrough of the running application, with explanatory captions and no narration. Its verified duration is 6 minutes 40.52 seconds. It does not claim to show students presenting. Use the following script for your own narrated or live team demonstration if required. Never display the private login token.
 
-## Timing and suggested speakers
+## Suggested six-minute live presentation
 
-| Time | Screen / action | Explain |
+| Time | Action | Explain |
 |---|---|---|
-|0:00–0:40|Overview; name allmembers|Hospital coordinator decision, synthetic/nonclinical scope,8KPIs|
-|0:40–1:20|FilterGeneral inpatient, resetAll|Same curated snapshot; date/service filters; assumed capacity, not hospital beds|
-|1:20–2:00|Staypatterns|CompletedLOSvsclippedbedhours, mean/median/tail, normalizedweekdayrates|
-|2:00–2:40|Replay2018-04-24|Activecases atmidnight, hiddenfutureoutcomes, elapsedvsadmissionestimate|
-|2:40–3:20|Markreviewed|Rulevsmodelreviewreason; sessiononly, noautomaticdischarge|
-|3:20–4:00|Capacitylab, delay0then24h|Zeroidentity, intervalre-union,5,232.5addedhours, scenario notforecast|
-|4:00–4:40|Modelevaluation|Chronologicalsplits, validationselection, baseline, loweraccuracydespitehighermacroF1|
-|4:40–5:20|Subgroups/calibration|72missedpositives,47sharedpatients, disjointsensitivity, zero18–39recall|
-|5:20–6:00|Data/governance and files|1696preserved/1693serving,3flags,47tests+10browserchecks,source/runbook,limits|
+| 0:00–0:40 | Overview and team introduction | Hospital coordinator's decision, synthetic/non-clinical scope and eight KPI cards. |
+| 0:40–1:20 | Select General inpatient, then reset All | Shared curated snapshot, date/service filters and assumed capacity. |
+| 1:20–2:00 | Stay patterns | Completed LOS versus clipped bed-hours, mean/median/tail and normalized weekday rates. |
+| 2:00–2:40 | Replay 2018-04-24 | Active cases at midnight, hidden future outcomes, elapsed state versus admission estimate. |
+| 2:40–3:20 | Mark reviewed | Rule/model review reasons; session-only interaction, never automatic discharge. |
+| 3:20–4:00 | Capacity lab, delay 0 then 24 hours | Zero identity, interval re-union, 5,232.5 additional bed-hours; scenario, not forecast. |
+| 4:00–4:40 | Model evaluation | Chronological splits, validation selection, baseline and lower accuracy despite higher macro-F1. |
+| 4:40–5:20 | Calibration and subgroups | 72 missed positives, 47 returning patients, disjoint sensitivity and zero young-adult recall. |
+| 5:20–6:00 | Data/governance and files | 1,696 preserved versus 1,693 serving stays, three flags, tests, source/runbook and limitations. |
 
-Suggested member allocation follows proposed roles, but allmembers should prepare every section. During live demo, also show terminal `bash scripts/run_pipeline.sh` and `.venv/bin/python -m pytest -q` if asked. ExplainSpark local[4]isnotYARN. Use safeemptyfilters and0delay as quick correctness checks.
+Assign sections using the proposed roles, but prepare every member to explain all components. If asked, run `bash scripts/run_pipeline.sh` and `.venv/bin/python -m pytest -q`. Explain that Spark local[4] is not a YARN submission. A sparse empty filter and zero-delay scenario make useful correctness demonstrations.
 
-## Viva questions and concise answers
+## Viva questions and answers
 
-1. Why this source? Public Synthea avoids real patient access/privacy restrictions; synthetic findings do not generalize clinically.
-2. What substantive Spark operation? Patient-partitioned runningmaxSTOP detects intervalislands; groupBymerges them; explodegeneratedates then sums clipped overlap hours.
-3. Why not just count inpatient records? Samepatient encounters overlap, so raw1838woulddoublecount concurrentbeduse; union1696corrects that.
-4. Why hold out3stays? Extreme source intervals distort pressure. Preserveall,flag>90daysunderdisclosedanalyticalpolicy,serve1693; not aclinicalstandardandintroducesselectionbias.
-5. Why occupancyproxy? No observedstaffedbeds;10isadjustableassumptionandpopulationissampleacrossorganizations.
-6. What is the target? Completedmergedstay>24h; exactly24negative; notreadmissionandnotclinicalrisk.
-7. How prevent leakage? Only admissionage/calendar/priorstrictlyearlieradmissions; excludefinalLOS,STOP,costs,diagnosis,servicecodeandIDs; labelcutoffbeforeevaluation.
-8. Whychronological ratherthanrandom? Futuredataandoutcomesmustnottrainanearlierprediction; oneboundaryrecordexcluded.
-9. Canpatientsrecuracrosssplits? Yes47inprimary; reportseparaterefitwithalltestpatientsremovedfromdevelopment,970rows,0overlap.
-10. Whybaselinehigheraccuracy? Positiveprevalence71%; alwayspositivegets71%accuracybutcannotdiscriminateclasses; macroF1exposesit.
-11. Howmanymodelerrors? TN67FP9FN72TP114at0.5; cannotruleoutlongerstay.
-12. Areprobabilitiescalibrated? Notwell; ECE.167andmidbinsunderpredict. No testfittedcalibrationorclinicalvalidityclaimed.
-13. Whysmallgroupmetrics suppressed? n<20unstable; single-classgroupscannotestimatetwoclassdiscriminationevenifaccuracy1.
-14. Iswhatifcausal? No, mechanicallyadddelayandreunion; noestimatedeffectofanactualpolicy.
-15. What happens on failure? LastfailureJSONsaved,oldsuccesspointerunchanged,appcontinuesolddata; missingdata503.
-16. Whatchangedfordeterminism? StableSpark→pandasroworderandn_jobs1forestavoidlastbitparallelaccumulationdifferences; hashesverifyoutputs.
-17. What tests are missing? Nohospital/clinicalUAT,load/penetrationtest; somebadrowtestsonvalidatoronly;conflictingduplicatesneedreview.
-18. Businessvalue? Demonstratestraceableanalysisandhumanplanningworkflow; no measuredcostsavingorpatientoutcomegain.
-19. What is localtoken? Restrictedlocaldemoaccess,notproductionRBAC/TLS/audit.
-20. Whatremains? Facultyapproval,teaminternalreview/contributions,remotehostingdestination,livevivaandClassroomupload.
+1. **Why Synthea?** Public synthetic data avoids real patient access restrictions; results do not establish clinical validity.
+2. **What substantive Spark work occurs?** Patient windows identify interval islands; grouping merges them; date expansion and overlap aggregation create daily marts.
+3. **Why not count raw inpatient records?** Overlapping encounters would double-count one person. Union reduces 1,838 source records to 1,696 stays.
+4. **Why hold out three stays?** Extreme intervals distort pressure. They are preserved, flagged and excluded under a disclosed 90-day analytical rule—not a clinical standard. This introduces retrospective selection bias.
+5. **Why occupancy proxy?** No observed staffed-bed denominator exists. Ten beds is an assumption, and the cohort spans organizations.
+6. **What is the target?** Completed merged LOS strictly greater than 24 hours. Exactly 24 hours is negative. This is not readmission or clinical risk.
+7. **How is leakage limited?** Use admission age/calendar and strictly earlier admissions only. Exclude final LOS, STOP, costs, diagnoses, retrospective codes and IDs. Respect label cutoffs.
+8. **Why chronological splitting?** Future outcomes must not train an earlier prediction. One boundary-spanning record is excluded.
+9. **Can patients recur across splits?** Yes: 47 in the primary test. A separate refit removes all test patients from development, leaving 970 rows and zero overlap.
+10. **Why is baseline accuracy higher?** Positive prevalence is 71%; always-positive predictions get high accuracy but weak class discrimination. Macro-F1 exposes that weakness.
+11. **How many model errors?** TN 67, FP 9, FN 72, TP 114 at threshold 0.5. Low scores cannot safely rule out longer stays.
+12. **Are probabilities calibrated?** Not sufficiently. ECE is 0.167 and middle bins underpredict. No test-fitted correction or clinical-risk claim is made.
+13. **Why suppress small groups?** Fewer than 20 cases is unstable. A single-class group cannot estimate two-class discrimination even with perfect accuracy.
+14. **Is the scenario causal?** No. It mechanically extends STOP and re-unions intervals. It does not estimate an intervention effect or savings.
+15. **What happens on failure?** Save failure metadata, preserve the old current pointer and serving data. Missing data returns 503.
+16. **Why was determinism corrected?** Stable row order and single-thread forest accumulation prevent last-bit parallel differences; repeated output hashes now match.
+17. **What testing is absent?** No clinical UAT, penetration/load testing or production certification. Some bad-row tests target the validator only; conflicting duplicates need review.
+18. **What business value is established?** A traceable teaching and human planning workflow, not measured patient benefit or financial ROI.
+19. **What does the token provide?** Restricted local demo access—not enterprise identity, roles, TLS or an audit system.
+20. **What remains?** Faculty approval, actual team contribution review, authorized remote hosting, live viva and Classroom upload.
 
-## Small changes to practise
+## Practise these small changes
 
-Change assumedbeds10→5and explainpercentageonly; run0delayandverifyaddedhours0; selectsingle sparse service/dateand explainnullLOS; findthemodelallowlist; explain[START,STOP)exactmidnight; traceonecasewithoutrevealingfutureoutcome. Never silentlychangequalitythresholdortrain/testcutoffstomakemetricslookbetter.
+Change assumed beds from 10 to 5 and explain why only percentages change. Run zero delay and verify zero additional hours. Select a sparse service/date and explain null LOS. Locate the model allowlist. Explain [START, STOP) at midnight. Trace a case without revealing its eventual outcome. Never silently change the quality threshold or temporal cutoffs to improve displayed results.

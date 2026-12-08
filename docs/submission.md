@@ -1,12 +1,16 @@
 # Submission inventory
 
-Submit the comprehensive DOCX report, source archive, results/evidence archive, genuine six-minute MP4, and local Git bundle when the portal permits. The source archive contains README, code, pinnedrequirements,tests,plan/checklist,datasetcard,proposal,runbookanddemoguide. Results archive contains actualcurated outputs, savedmodel/predictions, pipeline/testlogs, quality/provenance, repeatability/auditJSON and6genuinedashboardcaptures. Joblib is trusted local artifact only. No token,venv,credentialorunrelatedfilebelongs in anyupload.
+Submit these files when the portal permits:
 
-The official publicrawZIP can be retrieved reproducibly with the suppliedsourceURLandchecksum; it is not necessary to submit otherunusedCSVfiles. If facultyrequiresallrawdata,downloadthepublicarchiveusing`src.fetch_data`andattachseparatelywithattribution. Do not submit `.local_token`, `.venv`, browsercache, incidentalprivatefilesorfullHadoophome.
+1. Comprehensive DOCX report: 20 pages in the earlier lab-report format.
+2. Source ZIP: README, code, requirements, tests, plan/checklist, proposal, dataset card, runbook and demo/viva guide.
+3. Results/evidence ZIP: actual successful snapshot, model/predictions, pipeline/test logs, provenance, audit/repeatability JSON and six genuine dashboard captures.
+4. MP4: genuine captioned automated browser walkthrough, verified duration 6 minutes 40.52 seconds. It has no student voice narration.
+5. Git bundle: local repository and current, truthfully dated implementation milestones.
 
-## Local Git handover
+The public raw archive is reproducibly retrievable using the source URL and checksum. Other unused source CSVs need not be submitted. If faculty requires the original dataset, retrieve the official public ZIP with the supplied script and attach it separately with attribution. Do not upload `.local_token`, `.venv`, browser caches, private files or the Hadoop home directory. Only load the saved joblib model from a trusted local build.
 
-The bundledGitrepositoryhascurrenttruthfullydatedmilestonecommits,notfabricatedstudenthistory. To inspect it:
+## Inspect the local Git handover
 
 ```bash
 git clone Group8_BedFlow.git.bundle bedflow-review
@@ -14,15 +18,15 @@ cd bedflow-review
 git log --oneline
 ```
 
-A remoteGitURLhasnotbeensuppliedorpublished. Createanappropriateprivate/classrepository,reviewthesourceforsecrets,thenaddyourauthorizedremoteandpush. Do notclaimaremoteURLexistsuntilverified.
+A remote Git URL has not been supplied or published. Create an authorized class/private repository, review the files for secrets, then add that remote and push. Do not claim a remote URL exists until verified.
 
-## Human/external checklist
+## Human and external actions
 
-- Obtain/confirmfacultyproposalapproval; preparedproposaldoesnotretrospectivelysatisfythebeforecodingapprovalgate.
-- Allfive membersreview,rebuild,testandunderstandtheproject;fillactualcontributionlogandregisterdetailsifrequired.
-- Replace/addstudent-voicenarrationifrequired; automatedcaptionedwalkthroughisactualsoftwareevidence,notteamoralpresentation.
-- PublishtoauthorizedGitdestinationandprovidetheURLifrequired.
-- Performlivedemonstrationandindividualviva.
-- UploadrequiredartifactstoClassroomandverifyfilenames/playback.
+- Confirm faculty proposal approval. A prepared proposal does not retrospectively satisfy the before-coding approval gate.
+- Have all five members review, rebuild, test and understand the project. Add actual contributions and register details only after team verification.
+- Add student voice narration if required. The included recording proves the software workflow, not team oral presentation.
+- Publish to an authorized Git destination if required.
+- Perform the live demonstration and individual viva.
+- Upload the required artifacts to Classroom and verify file opening/playback.
 
-The stretchdemandforecasthasnotbeenimplemented; transparentdischarge-delayscenariohas. ReadmissionpredictionwasnotchosenbecausethebriefexplicitlypermitsLOSbandinstead. Realclinicalvalidation,livehospitalintegrationandobservedcapacityareoutofscope,notcompletedclaims.
+The stretch demand forecast is not implemented; the transparent discharge-delay scenario is. LOS-band prediction is the permitted alternative to readmission prediction. Clinical validation, live hospital integration and observed staffed-bed capacity remain out of scope.
