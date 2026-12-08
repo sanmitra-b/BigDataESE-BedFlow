@@ -18,14 +18,14 @@ cd bedflow-review
 git log --oneline
 ```
 
-A remote Git URL has not been supplied or published. Create an authorized class/private repository, review the files for secrets, then add that remote and push. Do not claim a remote URL exists until verified.
+The source repository is published at https://github.com/sanmitra-b/BigDataESE-BedFlow on branch `main`, following user-approved authentication. Provide that URL for source review. Generated reports, numerical evidence archives and video remain separate submission artifacts, not Git-tracked files. The earlier report and archive status describes their preparation time before this publication.
 
 ## Human and external actions
 
 - Confirm faculty proposal approval. A prepared proposal does not retrospectively satisfy the before-coding approval gate.
 - Have all five members review, rebuild, test and understand the project. Add actual contributions and register details only after team verification.
 - Add student voice narration if required. The included recording proves the software workflow, not team oral presentation.
-- Publish to an authorized Git destination if required.
+- Provide the published GitHub URL to faculty when required.
 - Perform the live demonstration and individual viva.
 - Upload the required artifacts to Classroom and verify file opening/playback.
 

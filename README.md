@@ -4,6 +4,8 @@ An executed, local educational product for a hospital operations coordinator. It
 
 Team: SPOORTHI K S NADIG; BRUNDA N; SWATHI M; KATHIRAVAN A; SANMITRA BHATTACHARYA.
 
+Published source repository: https://github.com/sanmitra-b/BigDataESE-BedFlow (branch `main`). Generated reports, evidence archives and video remain separate submission artifacts; they are not committed to this source repository.
+
 ## What is included
 
 - `plan.md`, `checklist.md`: initial plan and evidence-backed progress.
@@ -85,7 +87,7 @@ Held-out test: 262 stays from 2018 onward, 186 over 24h. Random forest macro-F1 
 
 ## Submission and remaining human actions
 
-Read `docs/submission.md`. Instructor proposal approval, a remote Git destination, Classroom upload, team live demonstration and individual viva remain human/external actions. A prepared proposal is not proof of approval. Roles in the report are proposed, not fabricated contribution claims. AI assistance is disclosed in `docs/ai_and_contributions.md`.
+Read `docs/submission.md`. The source repository is published. Instructor proposal approval, Classroom upload, team live demonstration and individual viva remain human/external actions. A prepared proposal is not proof of approval. Roles in the report are proposed, not fabricated contribution claims. AI assistance is disclosed in `docs/ai_and_contributions.md`.
 
 ## Source and attribution
 

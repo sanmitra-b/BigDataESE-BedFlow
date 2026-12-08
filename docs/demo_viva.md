@@ -39,7 +39,7 @@ Assign sections using the proposed roles, but prepare every member to explain al
 17. **What testing is absent?** No clinical UAT, penetration/load testing or production certification. Some bad-row tests target the validator only; conflicting duplicates need review.
 18. **What business value is established?** A traceable teaching and human planning workflow, not measured patient benefit or financial ROI.
 19. **What does the token provide?** Restricted local demo access—not enterprise identity, roles, TLS or an audit system.
-20. **What remains?** Faculty approval, actual team contribution review, authorized remote hosting, live viva and Classroom upload.
+20. **What remains?** Faculty approval, actual team contribution review, student narration if required, live viva and Classroom upload. Source is published at https://github.com/sanmitra-b/BigDataESE-BedFlow.
 
 ## Practise these small changes
 
